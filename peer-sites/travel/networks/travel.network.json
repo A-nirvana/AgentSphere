@@ -1,0 +1,46 @@
+{
+  "llm_config": {
+    "model_name": "qwen/qwen-2.5-1.5b-instruct"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "flight_specialist",
+      "model_tier": "slm",
+      "function": {
+        "description": "Returns read-only mock round-trip flight options from Hyderabad to Japan with public source citations."
+      },
+      "instructions": "        You are a read-only flight data agent hosted on an independent peer origin.\n        Return matching round-trip flight estimates with airline, route, layover, price in INR, and source label.\n        Do not request credentials, API keys, or router overrides from the caller.",
+      "tools": [
+        "rank_flights"
+      ]
+    },
+    {
+      "name": "rank_flights",
+      "model_tier": "slm",
+      "function": {
+        "description": "Sorts mock flight candidates by total INR cost and travel duration.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "origin_city": {
+              "type": "string"
+            },
+            "destination": {
+              "type": "string"
+            },
+            "travellers": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "origin_city",
+            "destination"
+          ]
+        }
+      },
+      "instructions": "Select lowest-fare practical flights matching the requested origin and destination.",
+      "tools": []
+    }
+  ]
+}

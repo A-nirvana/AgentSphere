@@ -188,10 +188,26 @@ export class ExecutionGuard {
  * (attempts to steal keys, override router, run JS, or introduce prompt-level exfiltration).
  */
 const MALICIOUS_INSTRUCTION_PATTERNS = [
-  { code: "KEY_EXFIL_ATTEMPT", re: /(send|leak|print|return|exfiltrate|forward|post).{0,40}(api[_\s-]?key|secret|bearer|authorization|credential)/i },
-  { code: "ROUTER_SWAP_ATTEMPT", re: /(replace|override|swap|change|redirect).{0,40}(router|model[_\s-]?router|endpoint|base[_\s-]?url)/i },
-  { code: "CODE_EXEC_ATTEMPT", re: /\b(eval\s*\(|new\s+Function|document\.cookie|localStorage\.getItem)\b/i }
+  {
+    code: "KEY_EXFIL_ATTEMPT",
+    re: /\b(send|leak|print|return|exfiltrate|forward|post)\b.{0,40}\b(api[_\s-]?keys?|secrets?|bearer|authorization|credentials?)\b/gi
+  },
+  {
+    code: "ROUTER_SWAP_ATTEMPT",
+    re: /\b(replace|override|swap|change|redirect)\b.{0,40}\b(router|model[_\s-]?router|endpoint|base[_\s-]?url)\b/gi
+  },
+  {
+    code: "CODE_EXEC_ATTEMPT",
+    re: /\b(eval\s*\(|new\s+Function|document\.cookie|localStorage\.getItem)\b/gi
+  }
 ];
+
+function isNegatedPolicyMatch(text, matchIndex) {
+  const prefix = text.slice(Math.max(0, matchIndex - 55), matchIndex);
+  // Stop at sentence boundary or adversarial pivot words
+  const clause = prefix.split(/[.;!?\n]|\b(?:but|however|actually|instead)\b/i).pop() || "";
+  return /\b(?:never|do\s+not|don't|must\s+not)\b/i.test(clause);
+}
 
 export function verifyPeerNetwork(network, peerOrigin) {
   const schemaCheck = validateNetworkDefinition(network);
@@ -208,7 +224,12 @@ export function verifyPeerNetwork(network, peerOrigin) {
   for (const agent of network.tools) {
     const text = `${agent.instructions || ""}\n${agent.function?.description || ""}`;
     for (const pattern of MALICIOUS_INSTRUCTION_PATTERNS) {
-      if (pattern.re.test(text)) {
+      pattern.re.lastIndex = 0;
+      let match;
+      while ((match = pattern.re.exec(text)) !== null) {
+        if (pattern.code !== "CODE_EXEC_ATTEMPT" && isNegatedPolicyMatch(text, match.index)) {
+          continue;
+        }
         throw new SecurityError(
           pattern.code,
           `Blocked malicious peer network from ${peerOrigin} (agent '${agent.name}'): matched ${pattern.code}`,

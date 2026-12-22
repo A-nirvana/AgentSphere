@@ -1,0 +1,7 @@
+{
+  "spec_version": "wwaw-mvp-0.1",
+  "links": {
+    "travel": "http://127.0.0.1:4174/",
+    "hotel": "http://127.0.0.1:4175/"
+  }
+}

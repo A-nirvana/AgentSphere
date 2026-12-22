@@ -1,0 +1,7 @@
+{
+  "spec_version": "wwaw-mvp-0.1",
+  "links": {
+    "hotel": "http://127.0.0.1:4175/",
+    "local-guide": "http://127.0.0.1:4176/"
+  }
+}

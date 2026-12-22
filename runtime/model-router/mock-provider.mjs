@@ -195,7 +195,7 @@ export async function mockModelCall({ taskType, tier, input, attempt = 1, faultI
   const latencyMs = latencyMap[tier] || 60;
   await new Promise((r) => setTimeout(r, Math.min(25, latencyMs / 5)));
 
-  if (faultInjection === "timeout" && attempt === 1) {
+  if (faultInjection === "timeout" && tier !== "llm" && attempt === 1) {
     await new Promise((r) => setTimeout(r, 200));
     throw new Error("Mock timeout");
   }

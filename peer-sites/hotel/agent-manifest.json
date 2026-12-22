@@ -1,0 +1,27 @@
+{
+  "spec_version": "wwaw-mvp-0.1",
+  "site": {
+    "name": "StayNest Hotel Peer",
+    "description": "Independent peer agent site publishing read-only mock Tokyo/Hakone stays with sources.",
+    "url": "http://127.0.0.1:4175"
+  },
+  "networks": [
+    {
+      "name": "hotel-stays",
+      "front_agent": "hotel_specialist",
+      "network_file": "networks/hotel.network.json",
+      "links_file": "links.json"
+    }
+  ],
+  "data_endpoints": ["data/hotels.json"],
+  "peer_policy": {
+    "mode": "open",
+    "allowed_peers": [],
+    "share_credentials": false
+  },
+  "metadata": {
+    "category": "accommodation",
+    "read_only": true,
+    "sample_queries": ["Budget-friendly hotel in Tokyo for 2 people under Rs 6,000 per night"]
+  }
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgentSphere — Open Agentic Web Travel Planner</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./frontend-panels/panels.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <h1>Agent<span>Sphere</span></h1>
+        <p>Consent-gated cross-origin multi-agent networks executing inside your browser (WWAW MVP).</p>
+      </div>
+      <div class="status-pills">
+        <span class="pill green" id="spec-pill">WWAW MVP · Neuro SAN JSON</span>
+        <span class="pill blue" id="mode-pill">Mode: Offline Mock (No Keys)</span>
+        <span class="pill" id="origin-pill">Caller: loading…</span>
+      </div>
+    </header>
+
+    <section class="top-grid">
+      <div class="card">
+        <h2>Ask AgentSphere</h2>
+        <label for="prompt-input" style="font-size:0.76rem;color:#94a3b8;display:block;margin-bottom:4px">
+          Travel request (runs Orchestrator → Intent SLM → Budget FT-SLM → Peer Sites → Itinerary LLM → Deterministic INR Calculator)
+        </label>
+        <textarea id="prompt-input" rows="3">Plan a 5-day Japan trip from Hyderabad for two people, within Rs 1 lakh. I like adventure, local food and technology.</textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="run-btn">Plan Trip (Cross-Origin)</button>
+          <button type="button" class="btn btn-secondary" id="export-btn" disabled>Export JSON (Confirm Write)</button>
+          <button type="button" class="btn btn-danger" id="malicious-btn">Test Malicious Peer Block</button>
+          <button type="button" class="btn btn-secondary" id="reset-consent-btn">Reset Consent</button>
+        </div>
+        <div class="peer-chips" id="peer-chips"></div>
+        <div id="status-message"></div>
+      </div>
+
+      <div class="card">
+        <h2>Caller Model Router & BYOK</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="router-mode">Inference Mode</label>
+            <select id="router-mode">
+              <option value="mock" selected>Deterministic Mock (0 keys)</option>
+              <option value="live">Live BYOK (Otari / OpenAI-compat)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="malicious-kind">Security Demo Vector</label>
+            <select id="malicious-kind">
+              <option value="keyExfil">Key-Exfiltration Prompt</option>
+              <option value="routerSwap">Router-Override Directive</option>
+              <option value="cyclePeer">Cyclic Infinite Loop (A→B→A)</option>
+              <option value="invalidSchemaPeer">Invalid Neuro SAN Schema</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label for="router-url">Router Base URL (caller-owned, never shared with peers)</label>
+          <input id="router-url" type="url" value="https://api.otari.ai/v1" placeholder="https://api.otari.ai/v1" />
+        </div>
+        <div class="field">
+          <label for="router-key">API Key (held only in closure KeyVault, never leaves router origin)</label>
+          <input id="router-key" type="password" placeholder="Optional — only for Live BYOK mode" autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <section class="result-grid" id="results-section" hidden>
+      <div class="card">
+        <h2>Generated Itinerary</h2>
+        <p id="itinerary-summary" style="font-size:0.86rem;color:#cbd5e1;margin-top:0"></p>
+        <div id="itinerary-days"></div>
+        <div id="itinerary-tips"></div>
+      </div>
+
+      <div class="card">
+        <h2>Deterministic INR Budget Breakdown</h2>
+        <div id="budget-banner"></div>
+        <table class="budget-table" id="budget-table"></table>
+        <div id="parsed-json-box" style="margin-top:14px">
+          <h3 style="font-size:0.84rem;margin:0 0 6px;color:#94a3b8">Parsed JSON Outputs (SLM & Fine-Tuned Budget SLM)</h3>
+          <pre id="parsed-json" style="background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:10px;font-size:0.75rem;overflow-x:auto;color:#bae6fd;margin:0"></pre>
+        </div>
+        <div id="peer-sources" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <h2 class="section-heading">Live Trace, Router Telemetry & Evaluation Dashboard</h2>
+    <section class="panel-grid">
+      <div class="panel-card wide">
+        <h3>Agent Execution Graph <span class="panel-pill" id="graph-pill">Idle</span></h3>
+        <div id="graph-panel"></div>
+      </div>
+      <div class="panel-card wide">
+        <h3>Per-Task Model Router Table <span class="panel-pill" id="router-pill">0 calls</span></h3>
+        <div id="router-panel"></div>
+      </div>
+      <div class="panel-card wide">
+        <h3>Consent & Origin Security Audit Log <span class="panel-pill" id="consent-pill">0 events</span></h3>
+        <div id="consent-panel"></div>
+      </div>
+      <div class="panel-card wide">
+        <h3>Budget Extraction Model Evaluation (model-lab) <span class="panel-pill blue">JSON-only 6-field schema</span></h3>
+        <div id="eval-panel"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="modal-root"></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

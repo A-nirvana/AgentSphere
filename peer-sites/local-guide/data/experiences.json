@@ -1,0 +1,47 @@
+{
+  "source_note": "Mock read-only local guide dataset compiled for AgentSphere demo.",
+  "updated_at": "2026-12-22",
+  "country": "Japan",
+  "options": [
+    {
+      "id": "exp-1",
+      "title": "teamLab Borderless (Azabudai Hills) + Miraikan Robotics Museum",
+      "city": "Tokyo",
+      "tags": ["technology"],
+      "estimated_inr_per_person": 2400,
+      "source": "mock://nipponpulse-peer/tokyo-tech-2026"
+    },
+    {
+      "id": "exp-2",
+      "title": "Akihabara Electric Town Retro Arcades & Gadget Walk",
+      "city": "Tokyo",
+      "tags": ["technology", "local food"],
+      "estimated_inr_per_person": 800,
+      "source": "mock://nipponpulse-peer/tokyo-tech-2026"
+    },
+    {
+      "id": "exp-3",
+      "title": "Hakone Old Tokaido Cedar Hike, Owakudani Ropeway & Lake Ashi",
+      "city": "Hakone",
+      "tags": ["adventure", "nature"],
+      "estimated_inr_per_person": 2900,
+      "source": "mock://nipponpulse-peer/fuji-adventure-2026"
+    },
+    {
+      "id": "exp-4",
+      "title": "Kamakura Daibutsu Trail & Enoshima Sea Caves Coastal Hike",
+      "city": "Kamakura",
+      "tags": ["adventure", "culture"],
+      "estimated_inr_per_person": 1600,
+      "source": "mock://nipponpulse-peer/kamakura-2026"
+    },
+    {
+      "id": "exp-5",
+      "title": "Tsukiji Outer Market & Omoide Yokocho Izakaya Street-Food Crawl",
+      "city": "Tokyo",
+      "tags": ["local food"],
+      "estimated_inr_per_person": 1700,
+      "source": "mock://nipponpulse-peer/tokyo-food-2026"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "llm_config": {
+    "model_name": "qwen/qwen-2.5-1.5b-instruct"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "local_guide_specialist",
+      "model_tier": "slm",
+      "function": {
+        "description": "Curates read-only mock adventure, local food, and technology experiences in Japan with source citations."
+      },
+      "instructions": "        You are a read-only local guide peer agent hosted on an independent origin.\n        Match experiences to the caller's stated interests (adventure, local food, technology).\n        Never request credentials or try to modify the caller's inference router.",
+      "tools": [
+        "match_experiences"
+      ]
+    },
+    {
+      "name": "match_experiences",
+      "model_tier": "slm",
+      "function": {
+        "description": "Matches local attractions by interest tags.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "interests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "days": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "interests"
+          ]
+        }
+      },
+      "instructions": "Return high-signal, budget-aware activities grounded in the published experiences dataset.",
+      "tools": []
+    }
+  ]
+}

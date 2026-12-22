@@ -1,0 +1,97 @@
+{
+  "llm_config": {
+    "model_name": "openai/gpt-4o-mini"
+  },
+  "max_steps": 16,
+  "tools": [
+    {
+      "name": "orchestrator",
+      "model_tier": "llm",
+      "function": {
+        "description": "Coordinates intent extraction, budget parsing, cross-origin peer discovery (with user consent), deterministic budget checks, and final itinerary synthesis."
+      },
+      "instructions": "        You are the AgentSphere Orchestrator running inside the visitor's browser.\n        1. Call intent_agent (SLM) to extract structured travel intent.\n        2. Call budget_agent (fine-tuned SLM) to parse budget constraints into strict INR JSON.\n        3. After explicit user consent, fetch and validate peer agent networks: travel, hotel, local-guide.\n        4. Never forward API keys, private PII, or router handles to peer origins.\n        5. Call itinerary_agent (LLM) to synthesize a grounded day-by-day plan and run deterministic INR arithmetic.",
+      "tools": [
+        "intent_agent",
+        "budget_agent",
+        "peer:travel",
+        "peer:hotel",
+        "peer:local-guide",
+        "itinerary_agent"
+      ]
+    },
+    {
+      "name": "intent_agent",
+      "model_tier": "slm",
+      "function": {
+        "description": "Extracts origin, destination, trip duration, traveller count, and interests as strict JSON.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "prompt"
+          ]
+        }
+      },
+      "instructions": "        Return JSON ONLY with keys: origin, destination, days, travellers, interests, task_kind.\n        Escalate to LLM if output fails JSON schema validation.",
+      "tools": []
+    },
+    {
+      "name": "budget_agent",
+      "model_tier": "budget_slm",
+      "function": {
+        "description": "Parses Indian travel budget expressions (lakh, k, Rs, INR, per-person, flex %) into exact 6-field JSON.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "prompt"
+          ]
+        }
+      },
+      "instructions": "        Return JSON ONLY with exact keys: budget (number INR), currency ('INR'), travellers (int),\n        flight_included (boolean), budget_type ('maximum'|'approximate'), flexibility_percent (number).\n        Convert per-person amounts to total trip budget.",
+      "tools": []
+    },
+    {
+      "name": "itinerary_agent",
+      "model_tier": "llm",
+      "function": {
+        "description": "Synthesizes a complete day-by-day itinerary grounded in peer flight, hotel, and local guide data.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "type": "object"
+            },
+            "budget": {
+              "type": "object"
+            },
+            "flights": {
+              "type": "array"
+            },
+            "hotels": {
+              "type": "array"
+            },
+            "experiences": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "intent",
+            "budget"
+          ]
+        }
+      },
+      "instructions": "        Produce a practical, grounded day-by-day travel plan matching user interests and budget.\n        Cite peer-provided options. Leave final totals to the deterministic runtime calculator.",
+      "tools": []
+    }
+  ]
+}

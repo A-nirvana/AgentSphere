@@ -1,0 +1,27 @@
+{
+  "spec_version": "wwaw-mvp-0.1",
+  "site": {
+    "name": "NipponPulse Local Guide Peer",
+    "description": "Independent peer agent site publishing read-only adventure, local food, and tech spots in Japan with sources.",
+    "url": "http://127.0.0.1:4176"
+  },
+  "networks": [
+    {
+      "name": "japan-local-guide",
+      "front_agent": "local_guide_specialist",
+      "network_file": "networks/local-guide.network.json",
+      "links_file": "links.json"
+    }
+  ],
+  "data_endpoints": ["data/experiences.json"],
+  "peer_policy": {
+    "mode": "open",
+    "allowed_peers": [],
+    "share_credentials": false
+  },
+  "metadata": {
+    "category": "local-guide",
+    "read_only": true,
+    "sample_queries": ["Japan adventure, street food, and technology experiences"]
+  }
+}

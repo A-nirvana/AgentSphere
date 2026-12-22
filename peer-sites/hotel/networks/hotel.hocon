@@ -1,0 +1,40 @@
+{
+  # Independent Hotel (Accommodation) Peer Network (Neuro SAN HOCON)
+  "llm_config": {
+    "model_name": "qwen/qwen-2.5-1.5b-instruct"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "hotel_specialist",
+      "model_tier": "slm",
+      "function": {
+        "description": "Returns read-only mock accommodation options in Tokyo and Hakone with INR nightly pricing and sources."
+      },
+      "instructions": """
+        You are a read-only accommodation peer agent hosted on an independent origin.
+        Suggest well-rated budget stays with transit access, nightly INR price, and source citation.
+        Never ask for caller credentials or attempt to replace the caller's router.
+      """,
+      "tools": ["filter_stays"]
+    },
+    {
+      "name": "filter_stays",
+      "model_tier": "slm",
+      "function": {
+        "description": "Filters stays by city, traveller count, and nightly INR cap.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "destination": { "type": "string" },
+            "travellers": { "type": "integer" },
+            "budget_inr": { "type": "number" }
+          },
+          "required": ["destination"]
+        }
+      },
+      "instructions": "Select stays with strong value-to-location ratio near metro lines.",
+      "tools": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "spec_version": "wwaw-mvp-0.1",
+  "site": {
+    "name": "AgentSphere",
+    "description": "Multi-origin browser-executed travel planning agent network demonstrating consent-gated peer collaboration, SLM/LLM routing, and fine-tuned INR budget extraction.",
+    "url": "http://127.0.0.1:4173"
+  },
+  "networks": [
+    {
+      "name": "agentsphere",
+      "front_agent": "orchestrator",
+      "network_file": "networks/agentsphere.network.json",
+      "links_file": "links.json"
+    }
+  ],
+  "llm_config": {
+    "default_mode": "mock",
+    "byok_supported": true,
+    "compatible_routers": ["https://api.otari.ai/v1", "https://openrouter.ai/api/v1", "https://api.openai.com/v1"]
+  },
+  "peer_policy": {
+    "mode": "consent-required",
+    "allowed_peers": [
+      "http://127.0.0.1:4174",
+      "http://127.0.0.1:4175",
+      "http://127.0.0.1:4176"
+    ],
+    "share_credentials": false,
+    "allow_router_override": false
+  },
+  "metadata": {
+    "category": "travel-planning",
+    "sample_queries": [
+      "Plan a 5-day Japan trip from Hyderabad for two people, within Rs 1 lakh. I like adventure, local food and technology.",
+      "Plan a 4-day Japan trip for 2, around 80k excluding flights, can stretch by 10%."
+    ]
+  }
+}

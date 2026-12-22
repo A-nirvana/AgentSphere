@@ -1,0 +1,127 @@
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+.panel-card {
+  background: #111827;
+  border: 1px solid #243044;
+  border-radius: 12px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.panel-card.wide {
+  grid-column: 1 / -1;
+}
+
+.panel-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-pill {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #1e293b;
+  color: #93c5fd;
+  border: 1px solid #334155;
+  font-weight: 500;
+}
+
+.panel-pill.ok {
+  color: #86efac;
+  border-color: #166534;
+  background: #052e16;
+}
+
+.panel-pill.warn {
+  color: #fde68a;
+  border-color: #92400e;
+  background: #451a03;
+}
+
+.panel-pill.bad {
+  color: #fca5a5;
+  border-color: #991b1b;
+  background: #450a0a;
+}
+
+.graph-wrap {
+  background: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 8px;
+  overflow-x: auto;
+}
+
+.graph-wrap svg {
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  display: block;
+}
+
+.panel-table-wrap {
+  overflow-x: auto;
+}
+
+.panel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.panel-table th,
+.panel-table td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid #1f2937;
+  vertical-align: top;
+}
+
+.panel-table th {
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.panel-table td code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: #bae6fd;
+}
+
+.panel-empty {
+  color: #64748b;
+  font-size: 0.84rem;
+  padding: 12px 0;
+  margin: 0;
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+}

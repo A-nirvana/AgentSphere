@@ -1,0 +1,40 @@
+{
+  "source_note": "Mock read-only fare estimates compiled for AgentSphere demo (no live booking API).",
+  "updated_at": "2026-12-22",
+  "route": "HYD -> TYO (Round Trip)",
+  "options": [
+    {
+      "id": "flt-1",
+      "airline": "Scoot / AirAsia X (Saver)",
+      "route": "HYD -> KUL/SIN -> NRT",
+      "destination_airport": "NRT (Narita)",
+      "duration_hrs": 13.5,
+      "stops": 1,
+      "price_per_person_inr": 25800,
+      "baggage": "Cabin 7kg included (20kg checked extra)",
+      "source": "mock://skyroute-peer/fare-index-2026-q4"
+    },
+    {
+      "id": "flt-2",
+      "airline": "VietJet Air (Promo)",
+      "route": "HYD -> SGN -> HND",
+      "destination_airport": "HND (Haneda)",
+      "duration_hrs": 14.2,
+      "stops": 1,
+      "price_per_person_inr": 27400,
+      "baggage": "Cabin 7kg included",
+      "source": "mock://skyroute-peer/fare-index-2026-q4"
+    },
+    {
+      "id": "flt-3",
+      "airline": "Singapore Airlines (Value)",
+      "route": "HYD -> SIN -> HND",
+      "destination_airport": "HND (Haneda)",
+      "duration_hrs": 11.4,
+      "stops": 1,
+      "price_per_person_inr": 44500,
+      "baggage": "25kg checked + meals included",
+      "source": "mock://skyroute-peer/fare-index-2026-q4"
+    }
+  ]
+}

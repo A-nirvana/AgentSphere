@@ -1,0 +1,37 @@
+{
+  "source_note": "Mock read-only hotel rates compiled for AgentSphere demo (no live booking API).",
+  "updated_at": "2026-12-22",
+  "city": "Tokyo",
+  "options": [
+    {
+      "id": "htl-1",
+      "name": "Khaosan Tokyo Origami (Private Twin)",
+      "area": "Asakusa",
+      "rating": 4.4,
+      "price_per_night_inr": 4400,
+      "nights_suggested": 4,
+      "transit": "5 min walk to Asakusa Station (Ginza/Asakusa Line)",
+      "source": "mock://staynest-peer/tokyo-2026-q4"
+    },
+    {
+      "id": "htl-2",
+      "name": "Sotetsu Fresa Inn Ueno-Okachimachi",
+      "area": "Ueno / Akihabara border",
+      "rating": 4.5,
+      "price_per_night_inr": 5600,
+      "nights_suggested": 4,
+      "transit": "4 min walk to Akihabara Electric Town & JR Yamanote",
+      "source": "mock://staynest-peer/tokyo-2026-q4"
+    },
+    {
+      "id": "htl-3",
+      "name": "Shinjuku Gracery Cabin Annex",
+      "area": "Shinjuku",
+      "rating": 4.6,
+      "price_per_night_inr": 7200,
+      "nights_suggested": 4,
+      "transit": "6 min walk to Shinjuku Station East Exit",
+      "source": "mock://staynest-peer/tokyo-2026-q4"
+    }
+  ]
+}

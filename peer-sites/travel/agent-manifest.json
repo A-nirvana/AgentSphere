@@ -1,0 +1,27 @@
+{
+  "spec_version": "wwaw-mvp-0.1",
+  "site": {
+    "name": "SkyRoute Travel Peer",
+    "description": "Independent peer agent site publishing read-only mock flight fares (Hyderabad to Japan) with sources.",
+    "url": "http://127.0.0.1:4174"
+  },
+  "networks": [
+    {
+      "name": "travel-flights",
+      "front_agent": "flight_specialist",
+      "network_file": "networks/travel.network.json",
+      "links_file": "links.json"
+    }
+  ],
+  "data_endpoints": ["data/flights.json"],
+  "peer_policy": {
+    "mode": "open",
+    "allowed_peers": [],
+    "share_credentials": false
+  },
+  "metadata": {
+    "category": "flights",
+    "read_only": true,
+    "sample_queries": ["Round-trip flights from Hyderabad to Tokyo for 2 people"]
+  }
+}
