@@ -1,0 +1,19 @@
+# Architectural & Implementation Decisions
+
+One-line decision log for autonomous build choices. Where the user prompt conflicted with the WWAW MVP spec or DevPost rules, spec/rules won.
+
+| # | Area | Decision | Reason |
+|---|---|---|---|
+| 1 | Deadline | Recorded Open Agentic Web Challenge deadline as **Jan 11, 2027, 8:00 AM PST (16:00 UTC / 21:30 IST)** from DevPost. | Verified via DevPost rules & timeline search. |
+| 2 | Stack | Use zero-dependency native ES modules (`.mjs`) for browser runtime, build scripts, server, and tests (`Node v24.17.0`). | Avoids fragile npm installs, satisfies browser-native JS spec requirement, runs offline immediately. |
+| 3 | Model Router | Build browser-native `ModelRouter` with an OpenAI/Otari-compatible HTTP adapter instead of self-hosting Mozilla Otari. | Self-hosted Otari needs Docker + PostgreSQL (forbidden by hard constraints); adapter keeps full Otari (`api.otari.ai/v1`) compatibility. |
+| 4 | Network Format | Write networks in Neuro SAN `.hocon` and compile to resolved `.network.json` via `scripts/build-networks.mjs`. | Matches WWAW MVP spec requiring data-only resolved JSON while authoring in Neuro SAN HOCON; avoids needing `pyhocon` or Python backend. |
+| 5 | Peer Discovery | Publish both `/agent-manifest.json` and `/.well-known/agent-manifest.json` plus `/links.json` on every site. | Covers both root manifest lookup and `.well-known` discovery conventions cleanly. |
+| 6 | Local Multi-Origin | Serve caller on `http://127.0.0.1:4173`, peers on `:4174` (travel), `:4175` (hotel), `:4176` (local-guide), and malicious test peer on `:4177`. | Proves real browser CORS cross-origin loading locally; `_headers` and `.htaccess` prepare public static hosting. |
+| 7 | Key Isolation | API keys live only inside a closure-scoped `KeyVault` inside the caller's `ModelRouter`; peers never receive key values or router references. | Enforces WWAW MVP caller-sovereignty requirement and blocks key-exfiltration attacks. |
+| 8 | Router Immutability | Freeze the router handle (`Object.freeze`) and pass only an opaque `invokeTask({ taskType, schemaId, payload })` capability to sub-agents/peers. | Prevents any peer definition or tool output from swapping/hijacking the caller's model router. |
+| 9 | Per-Person Budget | In `model-lab`, convert `"X per person"` budgets to **total trip budget** (`X * travellers`) in the `budget` field (INR) while keeping exactly the 6 required JSON fields. | Keeps downstream budget arithmetic unambiguous and strictly obeys the exact 6-field output schema requirement. |
+| 10 | Model Choice (Colab) | Target `Qwen/Qwen2.5-1.5B-Instruct` (non-thinking instruct model, 1.5B params) in `finetune_unsloth.ipynb`, with `Qwen/Qwen2.5-3B-Instruct` noted as optional swap. | Fits comfortably on free Colab T4/Kaggle GPU, strong JSON adherence, no thinking mode to disable; `lora_alpha = r = 16`, assistant JSON-only, response-only loss. |
+| 11 | Budget Arithmetic | Pair the budget SLM output with deterministic JavaScript arithmetic in the runtime (`flight + hotel + activities + local food + buffer <= budget * (1 + flex/100)`). | LLMs/SLMs miscalculate sums; deterministic arithmetic guarantees accurate INR breakdowns and flags over-budget plans. |
+| 12 | Default Inference Mode | Default UI to **Deterministic Mock Mode** (zero keys, zero network inference calls); provide an explicit **Live BYOK Mode** toggle (Otari / OpenRouter / OpenAI-compatible). | Guarantees reproducible offline testing and zero leaked secrets while supporting live keys. |
+| 13 | Public Hosting | Keep relative links in repo docs + `links.json` configurable via local vs. production URL override (`AGENTSPHERE_LINK_MAP` / UI settings). | DevPost rules require a public website (spec/rules win over localhost-only); deploying is logged in `HUMAN_TODO.md`. |

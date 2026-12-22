@@ -1,0 +1,13 @@
+.env
+.env.local
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+dist/
+model-lab/outputs/
+model-lab/lora_adapter/
+*.gguf
+*.safetensors
+screenshots/*.png

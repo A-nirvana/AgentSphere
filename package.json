@@ -1,0 +1,19 @@
+{
+  "name": "agentsphere",
+  "version": "1.0.0",
+  "description": "Open Agentic Web Challenge submission: cross-origin browser-executed multi-agent travel planner with consent boundaries, SLM/LLM routing, and fine-tuned budget extraction.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:networks": "node scripts/build-networks.mjs",
+    "validate": "node scripts/validate-networks.mjs",
+    "start": "node scripts/serve-all.mjs",
+    "test": "node --test runtime/__tests__/*.test.mjs",
+    "test:model": "python model-lab/generate_dataset.py && python model-lab/evaluate.py --mode baseline",
+    "stage:dist": "node scripts/stage-dist.mjs",
+    "verify": "npm run build:networks && npm run validate && npm test && npm run test:model"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
