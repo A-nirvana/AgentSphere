@@ -14,7 +14,7 @@ export async function callOpenAICompatible({
   timeoutMs = 15000,
   temperature = 0,
   maxTokens = 900,
-  fetchImpl = globalThis.fetch
+  fetchImpl = (...args) => globalThis.fetch(...args)
 }) {
   const endpoint = `${baseUrl.replace(/\/+$/, "")}/chat/completions`;
   const apiKey = keyVault.authorizeFetch(endpoint);
@@ -25,9 +25,10 @@ export async function callOpenAICompatible({
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const start = Date.now();
+  const doFetch = fetchImpl === globalThis.fetch ? (...args) => globalThis.fetch(...args) : fetchImpl;
 
   try {
-    const response = await fetchImpl(endpoint, {
+    const response = await doFetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

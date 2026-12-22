@@ -81,7 +81,7 @@ export class AgentSphereRuntime {
     router,
     consentHandler,
     writeConfirmHandler = null,
-    fetchImpl = globalThis.fetch,
+    fetchImpl = (...args) => globalThis.fetch(...args),
     onEvent = () => {},
     guardLimits = { maxCalls: 24, maxDepth: 4, maxElapsedMs: 30000 }
   }) {
@@ -90,7 +90,7 @@ export class AgentSphereRuntime {
     this.routerHandle = createImmutableRouterHandle(router);
     this.consentHandler = consentHandler;
     this.writeConfirmHandler = writeConfirmHandler;
-    this.fetchImpl = fetchImpl;
+    this.fetchImpl = fetchImpl === globalThis.fetch ? (...args) => globalThis.fetch(...args) : fetchImpl;
     this.onEvent = onEvent;
     this.guardLimits = guardLimits;
 
