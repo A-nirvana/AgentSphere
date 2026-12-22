@@ -15,7 +15,9 @@ Given a request like *"Plan a 5-day Japan trip from Hyderabad for two people, wi
 - **Browser Runtime (`runtime/`)**: Zero-dependency ES modules executing declarative Neuro SAN `.network.json` files compiled from `.hocon`.
 - **Multi-Origin Sites**: Caller site (`:4173`) + 3 independent peer sites (`:4174–4176`) + malicious test peer (`:4177`), all with `_headers` and `.htaccess` CORS configs for static hosting.
 - **Model Router**: Task-tier routing, JSON Schema validation, retries, timeouts, token/cost caps, SLM→LLM escalation, deterministic offline mock mode, and live **Mozilla Otari / OpenAI-compatible** BYOK adapter.
-- **Model Lab (`model-lab/`)**: Programmatic generator producing 1,000 labeled examples split by template family + 30 adversarial cases, deterministic baseline (100% exact match), eval harness, and a ready-to-run Colab Unsloth QLoRA notebook (`Qwen2.5-1.5B-Instruct`, JSON-only assistant turn, `lora_alpha = r`, response-only loss, greedy eval).
+- **Model Lab (`model-lab/`)**: Programmatic generator producing 1,000 labeled examples split by template family + 30 adversarial cases, deterministic baseline (100% exact match), eval harness, and Unsloth QLoRA fine-tuning on Kaggle GPU (`Qwen/Qwen2.5-1.5B-Instruct`, JSON-only assistant turn, `lora_alpha = r = 16`, response-only loss, 3 epochs, greedy eval):
+  - **Base SLM:** `0.0%` exact match · `0.0%` strict JSON validity · `0.0%` adversarial · `953.8 ms`
+  - **Fine-Tuned SLM:** **`90.6%` exact match** · **`100.0%` strict JSON validity** · **`70.0%` adversarial** · **`784.1 ms`**
 
 ## Try It Locally
 ```bash
@@ -27,5 +29,5 @@ npm test
 ```
 
 ## What's Next
-- Deploy the 4 static origins publicly (HTTPS + CORS) and merge Colab GPU fine-tuned SLM metrics into the live dashboard.
+- Deploy the 4 static origins publicly (HTTPS + CORS) and optionally benchmark a live LLM reference (e.g., via Mozilla Otari) in the evaluation table.
 - Connect optional read-only CORS-enabled travel feeds.

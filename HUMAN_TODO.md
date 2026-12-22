@@ -41,11 +41,11 @@ Items requiring a human account, credentials, GPU, video capture, or external de
 
 ## P1 — Strongly Recommended for Judging Impact
 
-### 6. Run GPU Fine-Tuning on Colab/Kaggle
-- Upload `model-lab/finetune_unsloth.ipynb` and `model-lab/data/{train,val,test,adversarial}.jsonl` to Google Colab (free T4 GPU) or Kaggle.
-- Press **Run All**.
-- Download the resulting `eval_results.json` and replace `caller-site/data/model-metrics.json` (or merge using `python model-lab/evaluate.py --merge`).
-- Update `docs/model-evaluation.md` with the real base SLM vs. fine-tuned SLM vs. LLM numbers.
+### 6. [DONE] Run GPU Fine-Tuning on Colab/Kaggle
+- Completed on Kaggle GPU and merged via `python model-lab/evaluate.py --mode baseline --merge colab_eval_results.json`.
+- Real results now live in `caller-site/data/model-metrics.json` and `docs/model-evaluation.md`:
+  - Base `Qwen/Qwen2.5-1.5B-Instruct`: **0.0%** exact match, **0.0%** strict JSON validity, **0.0%** adversarial, **953.8 ms** avg latency
+  - Fine-Tuned SLM (Unsloth QLoRA `r=16, alpha=16`, 3 epochs, JSON-only): **90.6%** exact match, **100.0%** strict JSON validity, **70.0%** adversarial, **784.1 ms** avg latency
 
 ### 7. Optional: Add Live API Key to test Live BYOK Mode
 - Obtain a free/credit API key from **Mozilla Otari** (`https://otari.ai`), OpenRouter, or OpenAI.

@@ -12,6 +12,7 @@ Verified against Open Agentic Web Challenge rules (`https://cognizant-agenticweb
 - [x] User-consent dialog showing origin, purpose, shared fields, and withheld private fields before cross-origin fetches
 - [x] Security guardrails & automated tests passing (including malicious peer blocking)
 - [x] Model Lab dataset, baseline eval, metrics JSON, and Colab Unsloth QLoRA notebook ready
+- [x] Real GPU fine-tuning metrics merged into `caller-site/data/model-metrics.json` and `docs/model-evaluation.md` (Base SLM `0.0%` → Fine-Tuned SLM `90.6%` exact match, `100.0%` JSON validity, `70.0%` adversarial)
 
 ## DevPost Submission Items (Human Action Required — see `HUMAN_TODO.md`)
 - [ ] Publicly accessible deployed HTTPS URLs (caller + 3 distinct peer origins)
@@ -19,4 +20,3 @@ Verified against Open Agentic Web Challenge rules (`https://cognizant-agenticweb
 - [ ] Final DevPost description pasted from `docs/devpost-draft.md`
 - [ ] Final screenshots captured per `docs/screenshots.md`
 - [ ] Public YouTube demo video **under 2 minutes** per `docs/demo-script.md`
-- [ ] *(Strongly recommended)* Colab GPU fine-tuning metrics merged into `caller-site/data/model-metrics.json`

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:21:55Z",
+  "generated_at": "2026-12-22T16:27:46Z",
   "split_summary": "train=720 (8 families), val=120 (3 families), test=160 (4 unseen families), adversarial=30",
   "models": [
     {
@@ -8,7 +8,7 @@
       "exact_match": 1.0,
       "json_validity": 1.0,
       "adversarial_exact_match": 1.0,
-      "avg_latency_ms": 0.046,
+      "avg_latency_ms": 0.044,
       "cost_per_1k_calls_usd": 0.0,
       "per_field_test": {
         "budget": 1.0,
@@ -30,23 +30,23 @@
     },
     {
       "id": "base-slm",
-      "name": "Base SLM (Qwen2.5-1.5B-Instruct)",
-      "exact_match": null,
-      "json_validity": null,
-      "adversarial_exact_match": null,
-      "avg_latency_ms": null,
+      "name": "Base SLM (Qwen/Qwen2.5-1.5B-Instruct)",
+      "exact_match": 0.0,
+      "json_validity": 0.0,
+      "adversarial_exact_match": 0.0,
+      "avg_latency_ms": 953.8,
       "cost_per_1k_calls_usd": 0.009,
-      "notes": "Run model-lab/finetune_unsloth.ipynb on Colab GPU"
+      "notes": "Measured on GPU (greedy)"
     },
     {
       "id": "finetuned-slm",
-      "name": "Fine-Tuned SLM (Unsloth LoRA, alpha=r)",
-      "exact_match": null,
-      "json_validity": null,
-      "adversarial_exact_match": null,
-      "avg_latency_ms": null,
+      "name": "Fine-Tuned SLM (Unsloth LoRA r=16, alpha=16)",
+      "exact_match": 0.9062,
+      "json_validity": 1.0,
+      "adversarial_exact_match": 0.7,
+      "avg_latency_ms": 784.1,
       "cost_per_1k_calls_usd": 0.008,
-      "notes": "Run model-lab/finetune_unsloth.ipynb on Colab GPU"
+      "notes": "Measured on GPU (greedy, 3 epochs, JSON-only)"
     },
     {
       "id": "llm-reference",

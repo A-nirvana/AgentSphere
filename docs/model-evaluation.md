@@ -14,9 +14,9 @@ Task: parse Indian travel-budget sentences into **exact 6-field JSON**:
 ## Summary Results Table
 | Model | Exact Match (Test) | JSON Validity | Adversarial (30) | Avg Latency | Cost / 1k calls | Notes |
 |---|---|---|---|---|---|---|
-| Deterministic Parser (Baseline) | 100.0% | 100.0% | 100.0% | 0.046 ms | $0.0 | Measured locally (Python regex/rule parser) |
-| Base SLM (Qwen2.5-1.5B-Instruct) | Pending Colab | — | — | — | $0.009 | Run model-lab/finetune_unsloth.ipynb on Colab GPU |
-| Fine-Tuned SLM (Unsloth LoRA, alpha=r) | Pending Colab | — | — | — | $0.008 | Run model-lab/finetune_unsloth.ipynb on Colab GPU |
+| Deterministic Parser (Baseline) | 100.0% | 100.0% | 100.0% | 0.044 ms | $0.0 | Measured locally (Python regex/rule parser) |
+| Base SLM (Qwen/Qwen2.5-1.5B-Instruct) | 0.0% | 0.0% | 0.0% | 953.8 ms | $0.009 | Measured on GPU (greedy) |
+| Fine-Tuned SLM (Unsloth LoRA r=16, alpha=16) | 90.6% | 100.0% | 70.0% | 784.1 ms | $0.008 | Measured on GPU (greedy, 3 epochs, JSON-only) |
 | LLM Reference (GPT-4o-mini) | Pending Colab | — | — | — | $0.041 | Optional live eval with API key (HUMAN_TODO #7) |
 
 ## Deterministic Baseline — Per-Field Accuracy

@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "id": "base-slm",
+      "name": "Base SLM (Qwen/Qwen2.5-1.5B-Instruct)",
+      "exact_match": 0.0,
+      "json_validity": 0.0,
+      "adversarial_exact_match": 0.0,
+      "avg_latency_ms": 953.8,
+      "cost_per_1k_calls_usd": 0.009,
+      "notes": "Measured on GPU (greedy)"
+    },
+    {
+      "id": "finetuned-slm",
+      "name": "Fine-Tuned SLM (Unsloth LoRA r=16, alpha=16)",
+      "exact_match": 0.9062,
+      "json_validity": 1.0,
+      "adversarial_exact_match": 0.7,
+      "avg_latency_ms": 784.1,
+      "cost_per_1k_calls_usd": 0.008,
+      "notes": "Measured on GPU (greedy, 3 epochs, JSON-only)"
+    }
+  ]
+}
